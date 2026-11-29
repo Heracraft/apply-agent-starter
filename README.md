@@ -9,6 +9,12 @@ then writes a one-page resume for each job and fills in the application.
 - Optional: a [Job Alerts](https://recruiting.herakraft.co/developers) Realtime plan, to apply to new roles
   automatically
 
+## Let the agent do it
+
+Point your agent at this repository and it offers to set everything up for you. It asks for the few things
+only you can give (secrets you paste on the repose dashboard) and does the rest. The steps below are the
+manual way.
+
 ## Start
 
 1. Put this repository on your repose machine and open Claude Code in it. If your GitHub is private, add a

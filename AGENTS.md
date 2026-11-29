@@ -1,5 +1,9 @@
 # Job application agent
 
+**First time here?** When a user points you at this repository, start with `.claude/skills/setup/SKILL.md`:
+explain what it does and offer to set everything up for them (asking for secrets with `repose-ask --secret`)
+or to let them follow the README themselves.
+
 This repository helps one person apply to jobs. Their facts live in `profile/`; each application
 gets a folder in `applications/`.
 
