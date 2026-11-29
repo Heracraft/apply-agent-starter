@@ -41,15 +41,47 @@ Each evidence record uses this shape:
 
 ## 1. Collect what already exists
 
-Ask for everything at once, then read it all before the first interview question:
+Ask for everything at once, then gather it all before the first interview question.
 
-- an old resume (PDF or text) and LinkedIn URL
-- GitHub username: run `gh repo list <user> --limit 100` and read the READMEs and recent commits of the
-  repos they point to
-- live sites, portfolios, write-ups, transcripts or course lists
-- anything else they are proud of
+**Files and links:** an old resume (PDF or text), LinkedIn URL, live sites, portfolios, write-ups,
+transcripts or course lists, and anything else they are proud of.
 
-Draft records from these first, so the interview fills gaps instead of starting from zero.
+**GitHub, in depth.**
+
+- Ask whether they are on a repose machine. On one, `gh` is usually signed in already (their laptop login
+  is copied over, or a `GH_TOKEN` secret is set). Check with `gh auth status`.
+- If it is not signed in, ask them to sign in: on a repose machine, `repose secrets set GH_TOKEN` on their
+  laptop with a token that can read their repositories; anywhere else, `gh auth login`. Private repositories
+  often hold their best work, so it is worth the minute.
+- List everything: `gh repo list <user> --limit 200 --json name,description,isPrivate,isFork,pushedAt,primaryLanguage`,
+  plus organizations they belong to (`gh api user/orgs`) and their pull requests to other projects
+  (`gh search prs --author <user> --limit 100`).
+- Comb it with sub-agents in parallel, one per repository or small group of repositories. Each reads the
+  README, the languages, the commit history by this user, open and merged pull requests, issues, releases,
+  CI files and deploy configs, and returns a draft evidence record in the shape above with links to the
+  commits or files behind each fact. Skip forks they never committed to.
+
+**Other platforms where they have a record.** Ask: "Where else is your work visible? Anything where you have a
+track record?" Prompt with examples that fit them, for instance:
+
+- research: Google Scholar, ORCID, arXiv, Semantic Scholar, a lab page, conference talks
+- competitions: Kaggle, Devpost, LeetCode, Codeforces, CTFtime, Advent of Code
+- building in public: personal site, blog, Medium or Substack, YouTube, Product Hunt, App Store or Play Store
+  listings, npm, PyPI, crates.io, Hugging Face, Docker Hub
+- design and other fields: Dribbble, Behance, Figma Community, a portfolio site
+
+For each one they name, send a sub-agent to read the public profile (its API if it has one, the pages
+otherwise), pull out what is checkable (papers and citations, ranks and medals, packages and download counts,
+shipped apps, talks), and draft records that cite the page for every fact.
+
+**Teach yourself each new source.** The first time you pull from a platform, write what worked into a small
+skill, `.claude/skills/source-<platform>/SKILL.md`: the URLs or API calls that return their data, what fields
+matter, rate limits, and what to record. Later refreshes reuse it instead of working it out again. When you
+learn something that would make this onboarding better (a question that surfaced hidden work, a source worth
+asking about), add it to this file.
+
+Draft records from all of this first, so the interview fills gaps instead of starting from zero. Show the user
+the list of drafts and ask what is missing before you begin.
 
 ## 2. Interview, entry by entry
 
