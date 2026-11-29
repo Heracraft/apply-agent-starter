@@ -18,8 +18,8 @@ then writes a one-page resume for each job and fills in the application.
    the point.
 3. Tell it: **"Apply to <job link>."** It writes the resume, shows it to you, and applies.
 
-When a site shows a captcha or needs a login, the agent asks you. You can watch its browser and help from the
-repose dashboard.
+When a site shows a captcha or needs a login, the agent asks you. Open your project on the repose dashboard and
+go to **Browser** to watch it live and take over.
 
 ## Automatic applications
 
